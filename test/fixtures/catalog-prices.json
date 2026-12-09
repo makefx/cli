@@ -3,20 +3,21 @@
     "id": "image/gemini-3-pro-image",
     "terms": "image/gemini-3-pro-image#5",
     "price": {
-      "own_key": {
-        "unit": "image",
-        "credits": 2
-      },
       "unit": "image",
-      "credits": 25,
+      "credits": 14.689116,
       "rules": [
         {
           "when": {
             "resolution": "4k"
           },
-          "credits": 45
+          "credits": 26.308866
         }
       ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "image",
+        "credits": 2
+      },
       "until": null,
       "after": null
     }
@@ -25,20 +26,68 @@
     "id": "image/gemini-3.1-flash-image",
     "terms": "image/gemini-3.1-flash-image#5",
     "price": {
-      "own_key": {
-        "unit": "image",
-        "credits": 2
-      },
       "unit": "image",
-      "credits": 13,
+      "credits": 7.344558,
       "rules": [
         {
           "when": {
             "resolution": "2k"
           },
-          "credits": 20
+          "credits": 11.071647
         }
       ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "image",
+        "credits": 2
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "image/gemini-nano-banana-3",
+    "terms": "image/gemini-nano-banana-3#2",
+    "price": {
+      "unit": "image",
+      "credits": 3.683241,
+      "rules": [
+        {
+          "when": {
+            "resolution": "2k"
+          },
+          "credits": 5.524861
+        },
+        {
+          "when": {
+            "resolution": "4k"
+          },
+          "credits": 12.387091
+        }
+      ],
+      "surcharges": [
+        {
+          "when": {
+            "thinking": "medium"
+          },
+          "credits": 2.466456
+        },
+        {
+          "when": {
+            "thinking": "high"
+          },
+          "credits": 9.865824
+        },
+        {
+          "slot": "reference_video",
+          "credits": 1.430544
+        }
+      ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "image",
+        "credits": 2
+      },
       "until": null,
       "after": null
     }
@@ -47,11 +96,6 @@
     "id": "image/gemini-nano-banana-2.1",
     "terms": "image/gemini-nano-banana-2.1#1",
     "price": {
-      "managed_markup_percent": 25,
-      "own_key": {
-        "unit": "image",
-        "credits": 2
-      },
       "unit": "image",
       "credits": 3.683241,
       "rules": [
@@ -68,6 +112,11 @@
           "credits": 8.287292
         }
       ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "image",
+        "credits": 2
+      },
       "until": null,
       "after": null
     }
@@ -76,10 +125,6 @@
     "id": "image/gpt-image-2.5-sunburst",
     "terms": "image/gpt-image-2.5-sunburst#3",
     "price": {
-      "own_key": {
-        "unit": "image",
-        "credits": 2
-      },
       "unit": "image",
       "credits": 10,
       "rules": [
@@ -108,6 +153,10 @@
           "credits": 39
         }
       ],
+      "own_key": {
+        "unit": "image",
+        "credits": 2
+      },
       "until": null,
       "after": null
     }
@@ -116,13 +165,169 @@
     "id": "image/flux-2",
     "terms": "image/flux-2#4",
     "price": {
+      "unit": "image",
+      "credits": 3,
+      "rules": [],
       "own_key": {
         "unit": "image",
         "credits": 2
       },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "image/gemini-nano-banana-3-upscale",
+    "terms": "image/gemini-nano-banana-3-upscale#1",
+    "price": {
       "unit": "image",
-      "credits": 3,
-      "rules": [],
+      "credits": 5.524861,
+      "rules": [
+        {
+          "when": {
+            "resolution": "4k"
+          },
+          "credits": 12.387091
+        },
+        {
+          "when": {
+            "resolution": "8k"
+          },
+          "credits": 37.292817
+        }
+      ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "image",
+        "credits": 2
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "image/gemini-nano-banana-3-cutout",
+    "terms": "image/gemini-nano-banana-3-cutout#1",
+    "price": {
+      "unit": "image",
+      "credits": 3.683241,
+      "rules": [
+        {
+          "when": {
+            "resolution": "2k"
+          },
+          "credits": 5.524861
+        },
+        {
+          "when": {
+            "resolution": "4k"
+          },
+          "credits": 12.387091
+        }
+      ],
+      "surcharges": [
+        {
+          "credits": 2.466456
+        },
+        {
+          "slot": "source",
+          "credits": 0.184162
+        },
+        {
+          "slot": "marked",
+          "credits": 0.184162
+        }
+      ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "image",
+        "credits": 2
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "image/gemini-nano-banana-3-edit",
+    "terms": "image/gemini-nano-banana-3-edit#1",
+    "price": {
+      "unit": "image",
+      "credits": 3.683241,
+      "rules": [
+        {
+          "when": {
+            "resolution": "2k"
+          },
+          "credits": 5.524861
+        }
+      ],
+      "surcharges": [
+        {
+          "when": {
+            "thinking": "medium"
+          },
+          "credits": 2.466456
+        },
+        {
+          "when": {
+            "thinking": "high"
+          },
+          "credits": 9.865824
+        },
+        {
+          "slot": "base",
+          "credits": 0.184162
+        },
+        {
+          "slot": "mask",
+          "credits": 0.184162
+        },
+        {
+          "slot": "reference",
+          "credits": 0.184162
+        }
+      ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "image",
+        "credits": 2
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "image/gemini-nano-banana-3-maps",
+    "terms": "image/gemini-nano-banana-3-maps#1",
+    "price": {
+      "unit": "image",
+      "credits": 3.683241,
+      "rules": [
+        {
+          "when": {
+            "resolution": "2k"
+          },
+          "credits": 5.524861
+        }
+      ],
+      "surcharges": [
+        {
+          "credits": 9.865824
+        },
+        {
+          "slot": "source",
+          "credits": 0.184162
+        },
+        {
+          "slot": "reference_video",
+          "credits": 1.430544
+        }
+      ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "image",
+        "credits": 2
+      },
       "until": null,
       "after": null
     }
@@ -131,50 +336,68 @@
     "id": "video/h3-max",
     "terms": "video/h3-max#8",
     "price": {
-      "own_key": {
-        "unit": "second",
-        "credits": 5,
-        "seconds": 15
-      },
       "unit": "second",
-      "credits": 15,
+      "credits": 4.384811,
       "rules": [
         {
           "when": {
             "resolution": "480p"
           },
-          "credits": 10
+          "credits": 2.740506
         },
         {
           "when": {
             "resolution": "1080p"
           },
-          "credits": 30
+          "credits": 8.769622
         }
       ],
-      "until": null,
-      "after": null
-    }
-  },
-  {
-    "id": "video/gemini-omni-1.1-flash",
-    "terms": "video/gemini-omni-1.1-flash#4",
-    "price": {
+      "managed_markup_percent": 25,
       "own_key": {
         "unit": "second",
         "credits": 5,
         "seconds": 15
       },
+      "until": "2026-10-01T00:00:00Z",
+      "after": {
+        "credits": 8.769622,
+        "rules": [
+          {
+            "when": {
+              "resolution": "480p"
+            },
+            "credits": 5.481013
+          },
+          {
+            "when": {
+              "resolution": "1080p"
+            },
+            "credits": 17.539244
+          }
+        ]
+      }
+    }
+  },
+  {
+    "id": "video/gemini-omni-1.2-flash",
+    "terms": "video/gemini-omni-1.2-flash#1",
+    "price": {
       "unit": "second",
-      "credits": 20,
+      "credits": 7.619047,
       "rules": [
         {
           "when": {
             "resolution": "1080p"
           },
-          "credits": 30
+          "credits": 11.428571
         }
       ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 5,
+        "seconds": 15
+      },
       "until": null,
       "after": null
     }
@@ -183,36 +406,37 @@
     "id": "video/seedance-2.5",
     "terms": "video/seedance-2.5#8",
     "price": {
-      "own_key": {
-        "unit": "second",
-        "credits": 5,
-        "seconds": 15
-      },
       "unit": "second",
-      "credits": 43,
+      "credits": 25.344207,
       "rules": [
         {
           "when": {
+            "kind": "video",
             "resolution": "480p",
-            "slot": "reference_video",
-            "kind": "video"
+            "slot": "reference_video"
           },
-          "credits": 80
+          "credits": 47.180566
         },
         {
           "when": {
-            "slot": "reference_video",
-            "kind": "video"
+            "kind": "video",
+            "slot": "reference_video"
           },
-          "credits": 178
+          "credits": 106.068578
         },
         {
           "when": {
             "resolution": "480p"
           },
-          "credits": 19
+          "credits": 11.268964
         }
       ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 5,
+        "seconds": 15
+      },
       "until": null,
       "after": null
     }
@@ -221,27 +445,21 @@
     "id": "video/kling-4",
     "terms": "video/kling-4#1",
     "price": {
-      "managed_markup_percent": 25,
-      "own_key": {
-        "unit": "second",
-        "credits": 5,
-        "seconds": 15
-      },
       "unit": "second",
       "credits": 17.210383,
       "rules": [
         {
           "when": {
+            "kind": "video",
             "resolution": "1080p",
-            "slot": "reference_video",
-            "kind": "video"
+            "slot": "reference_video"
           },
           "credits": 15.456458
         },
         {
           "when": {
-            "slot": "reference_video",
-            "kind": "video"
+            "kind": "video",
+            "slot": "reference_video"
           },
           "credits": 10.304305
         },
@@ -252,6 +470,36 @@
           "credits": 25.760764
         }
       ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 5,
+        "seconds": 15
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "video/kling-video-v3-motion-control",
+    "terms": "video/kling-video-v3-motion-control#1",
+    "price": {
+      "unit": "second",
+      "credits": 13.812154,
+      "rules": [
+        {
+          "when": {
+            "tier": "pro"
+          },
+          "credits": 18.416206
+        }
+      ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 5,
+        "seconds": 15
+      },
       "until": null,
       "after": null
     }
@@ -260,178 +508,22 @@
     "id": "video/kling-video-ai-avatar-v2",
     "terms": "video/kling-video-ai-avatar-v2#4",
     "price": {
-      "own_key": {
-        "unit": "second",
-        "credits": 5,
-        "seconds": 15
-      },
       "unit": "second",
-      "credits": 11,
+      "credits": 6.160659,
       "rules": [
         {
           "when": {
             "tier": "pro"
           },
-          "credits": 21
+          "credits": 12.606331
         }
       ],
-      "until": null,
-      "after": null
-    }
-  },
-  {
-    "id": "audio/eleven-v3",
-    "terms": "audio/eleven-v3#5",
-    "price": {
-      "own_key": {
-        "unit": "second",
-        "credits": 2,
-        "seconds": 60
-      },
-      "unit": "minute",
-      "credits": 30,
-      "rules": [],
-      "minimum_credits": 5,
-      "until": null,
-      "after": null
-    }
-  },
-  {
-    "id": "audio/eleven-v4",
-    "terms": "audio/eleven-v4#1",
-    "price": {
-      "own_key": {
-        "unit": "second",
-        "credits": 2,
-        "seconds": 60
-      },
       "managed_markup_percent": 25,
-      "unit": "minute",
-      "credits": 7.892659,
-      "rules": [],
-      "until": null,
-      "after": null
-    }
-  },
-  {
-    "id": "audio/eleven-v4-turbo",
-    "terms": "audio/eleven-v4-turbo#1",
-    "price": {
       "own_key": {
         "unit": "second",
-        "credits": 2,
-        "seconds": 60
+        "credits": 5,
+        "seconds": 15
       },
-      "managed_markup_percent": 25,
-      "unit": "minute",
-      "credits": 3.946329,
-      "rules": [],
-      "until": null,
-      "after": null
-    }
-  },
-  {
-    "id": "audio/eleven-text-to-sound-v2",
-    "terms": "audio/eleven-text-to-sound-v2#6",
-    "price": {
-      "own_key": {
-        "unit": "second",
-        "credits": 2,
-        "seconds": 60
-      },
-      "unit": "track",
-      "credits": 6,
-      "rules": [],
-      "until": null,
-      "after": null
-    }
-  },
-  {
-    "id": "audio/music-v2",
-    "terms": "audio/music-v2#6",
-    "price": {
-      "own_key": {
-        "unit": "second",
-        "credits": 2,
-        "seconds": 60
-      },
-      "unit": "minute",
-      "credits": 30,
-      "rules": [],
-      "minimum_credits": 15,
-      "until": null,
-      "after": null
-    }
-  },
-  {
-    "id": "audio/lyria-3.5",
-    "terms": "audio/lyria-3.5#4",
-    "price": {
-      "own_key": {
-        "unit": "second",
-        "credits": 2,
-        "seconds": 60,
-        "estimated_seconds": 180
-      },
-      "unit": "track",
-      "credits": 16,
-      "rules": [],
-      "until": null,
-      "after": null
-    }
-  },
-  {
-    "id": "3d/hi3d-3",
-    "terms": "3d/hi3d-3#2",
-    "price": {
-      "unit": "asset",
-      "credits": 98.658247,
-      "managed_markup_percent": 25,
-      "rules": [
-        {
-          "when": {
-            "output_mode": "geometry",
-            "resolution": "2048master"
-          },
-          "credits": 285.012715
-        },
-        {
-          "when": {
-            "output_mode": "geometry"
-          },
-          "credits": 65.772165
-        },
-        {
-          "when": {
-            "resolution": "2048master"
-          },
-          "credits": 317.898798
-        }
-      ],
-      "until": null,
-      "after": null
-    }
-  },
-  {
-    "id": "3d/hi3d-3-texture",
-    "terms": "3d/hi3d-3-texture#1",
-    "price": {
-      "unit": "asset",
-      "credits": 32.886082,
-      "managed_markup_percent": 25,
-      "rules": [],
-      "until": null,
-      "after": null
-    }
-  },
-  {
-    "id": "3d/tripo-segment",
-    "terms": "3d/tripo-segment#1",
-    "price": {
-      "unit": "asset",
-      "credits": 43.84811,
-      "managed_markup_percent": 25,
-      "rules": [],
       "until": null,
       "after": null
     }
@@ -440,44 +532,38 @@
     "id": "video/h3-max-lip-sync",
     "terms": "video/h3-max-lip-sync#1",
     "price": {
-      "managed_markup_percent": 25,
-      "own_key": {
-        "unit": "second",
-        "credits": 5,
-        "seconds": 15
-      },
       "unit": "second",
       "credits": 8.769622,
       "rules": [
         {
           "when": {
+            "duration_ms_gt": "15000",
             "resolution": "480p",
-            "slot": "audio_reference",
-            "duration_ms_gt": "15000"
+            "slot": "audio_reference"
           },
           "credits": 6.577216
         },
         {
           "when": {
+            "duration_ms_gt": "15000",
             "resolution": "768p",
-            "slot": "audio_reference",
-            "duration_ms_gt": "15000"
+            "slot": "audio_reference"
           },
           "credits": 10.523546
         },
         {
           "when": {
+            "duration_ms_gt": "15000",
             "resolution": "1080p",
-            "slot": "audio_reference",
-            "duration_ms_gt": "15000"
+            "slot": "audio_reference"
           },
           "credits": 21.047092
         },
         {
           "when": {
+            "duration_ms_gt": "15000",
             "resolution": "2k",
-            "slot": "audio_reference",
-            "duration_ms_gt": "15000"
+            "slot": "audio_reference"
           },
           "credits": 42.094185
         },
@@ -500,6 +586,178 @@
           "credits": 35.078488
         }
       ],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 5,
+        "seconds": 15
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "video/omnihuman-1.5",
+    "terms": "video/omnihuman-1.5#1",
+    "price": {
+      "unit": "second",
+      "credits": 17.539244,
+      "rules": [],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 5,
+        "seconds": 15
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "video/sync-3",
+    "terms": "video/sync-3#1",
+    "price": {
+      "unit": "second",
+      "credits": 14.612382,
+      "rules": [],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 5,
+        "seconds": 15
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "audio/eleven-v3",
+    "terms": "audio/eleven-v3#5",
+    "price": {
+      "unit": "minute",
+      "credits": 16.27861,
+      "rules": [],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 2,
+        "seconds": 60
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "audio/eleven-v4",
+    "terms": "audio/eleven-v4#1",
+    "price": {
+      "unit": "minute",
+      "credits": 7.892659,
+      "rules": [],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 2,
+        "seconds": 60
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "audio/eleven-v4-turbo",
+    "terms": "audio/eleven-v4-turbo#1",
+    "price": {
+      "unit": "minute",
+      "credits": 3.946329,
+      "rules": [],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 2,
+        "seconds": 60
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "audio/drama-3",
+    "terms": "audio/drama-3#1",
+    "price": {
+      "unit": "minute",
+      "credits": 4.932912,
+      "rules": [],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 2,
+        "seconds": 60
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "audio/eleven-text-to-sound-v2",
+    "terms": "audio/eleven-text-to-sound-v2#6",
+    "price": {
+      "unit": "track",
+      "credits": 3.617469,
+      "rules": [],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 2,
+        "seconds": 60
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "audio/music-v2",
+    "terms": "audio/music-v2#6",
+    "price": {
+      "unit": "minute",
+      "credits": 16.27861,
+      "rules": [],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 2,
+        "seconds": 60
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "audio/lyria-3.5",
+    "terms": "audio/lyria-3.5#4",
+    "price": {
+      "unit": "track",
+      "credits": 8.769622,
+      "rules": [],
+      "managed_markup_percent": 25,
+      "own_key": {
+        "unit": "second",
+        "credits": 2,
+        "seconds": 60,
+        "estimated_seconds": 180
+      },
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "3d/tripo-segment",
+    "terms": "3d/tripo-segment#1",
+    "price": {
+      "unit": "asset",
+      "credits": 43.84811,
+      "rules": [],
+      "managed_markup_percent": 25,
       "until": null,
       "after": null
     }
@@ -510,7 +768,6 @@
     "price": {
       "unit": "asset",
       "credits": 27.405068,
-      "managed_markup_percent": 25,
       "rules": [
         {
           "when": {
@@ -531,23 +788,51 @@
           "credits": 38.367096
         }
       ],
+      "managed_markup_percent": 25,
       "until": null,
       "after": null
     }
   },
   {
-    "id": "video/sync-3",
-    "terms": "video/sync-3#1",
+    "id": "3d/hi3d-3",
+    "terms": "3d/hi3d-3#2",
     "price": {
+      "unit": "asset",
+      "credits": 98.658247,
+      "rules": [
+        {
+          "when": {
+            "output_mode": "geometry",
+            "resolution": "2048master"
+          },
+          "credits": 285.012715
+        },
+        {
+          "when": {
+            "output_mode": "geometry"
+          },
+          "credits": 65.772165
+        },
+        {
+          "when": {
+            "resolution": "2048master"
+          },
+          "credits": 317.898798
+        }
+      ],
       "managed_markup_percent": 25,
-      "own_key": {
-        "unit": "second",
-        "credits": 5,
-        "seconds": 15
-      },
-      "unit": "second",
-      "credits": 14.612382,
+      "until": null,
+      "after": null
+    }
+  },
+  {
+    "id": "3d/hi3d-3-texture",
+    "terms": "3d/hi3d-3-texture#1",
+    "price": {
+      "unit": "asset",
+      "credits": 32.886082,
       "rules": [],
+      "managed_markup_percent": 25,
       "until": null,
       "after": null
     }
