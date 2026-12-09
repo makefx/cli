@@ -2,7 +2,7 @@
   {
     "id": "image/gemini-3-pro-image",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "aspect_ratio": {
           "default": "1:1",
@@ -23,13 +23,13 @@
           ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "image/gemini-3.1-flash-image",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "aspect_ratio": {
           "default": "1:1",
@@ -49,13 +49,67 @@
           ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
+    }
+  },
+  {
+    "id": "image/gemini-nano-banana-3",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {
+          "default": "1:1",
+          "enum": [
+            "1:1",
+            "3:2",
+            "2:3",
+            "16:9",
+            "9:16",
+            "4:3",
+            "3:4",
+            "5:4",
+            "4:5",
+            "21:9",
+            "4:1",
+            "1:4",
+            "8:1",
+            "1:8"
+          ]
+        },
+        "background": {
+          "default": "opaque",
+          "description": "Transparent returns a PNG with alpha; auto lets the model choose, so it may too.",
+          "enum": [
+            "opaque",
+            "transparent",
+            "auto"
+          ]
+        },
+        "resolution": {
+          "default": "1k",
+          "enum": [
+            "1k",
+            "2k",
+            "4k"
+          ]
+        },
+        "thinking": {
+          "default": "minimal",
+          "description": "More thinking plans harder layouts and text, for more credits.",
+          "enum": [
+            "minimal",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "type": "object"
     }
   },
   {
     "id": "image/gemini-nano-banana-2.1",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "aspect_ratio": {
           "default": "1:1",
@@ -76,13 +130,13 @@
           ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "image/gpt-image-2.5-sunburst",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "aspect_ratio": {
           "default": "1:1",
@@ -103,13 +157,13 @@
           ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "image/flux-2",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "aspect_ratio": {
           "default": "1:1",
@@ -121,34 +175,134 @@
             "9:16"
           ]
         },
-        "steps": {
-          "default": 28,
-          "type": "integer",
-          "minimum": 4,
-          "maximum": 50
-        },
         "guidance": {
           "default": 2.5,
           "description": "Higher keeps closer to the prompt.",
-          "type": "number",
+          "maximum": 10,
           "minimum": 0,
-          "maximum": 10
+          "type": "number"
+        },
+        "steps": {
+          "default": 28,
+          "maximum": 50,
+          "minimum": 4,
+          "type": "integer"
         }
       },
-      "additionalProperties": false
+      "type": "object"
+    }
+  },
+  {
+    "id": "image/gemini-nano-banana-3-upscale",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "resolution": {
+          "default": "4k",
+          "description": "A source reaches at most four times its size.",
+          "enum": [
+            "2k",
+            "4k",
+            "8k"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "id": "image/gemini-nano-banana-3-cutout",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "placement": {
+          "default": "in_place",
+          "description": "In place keeps the subject where it stands, so the cut-out lies exactly over its source.",
+          "oneOf": [
+            {
+              "const": "in_place",
+              "title": "In place"
+            },
+            {
+              "const": "centred",
+              "title": "Centred"
+            }
+          ]
+        },
+        "resolution": {
+          "default": "2k",
+          "enum": [
+            "1k",
+            "2k",
+            "4k"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "id": "image/gemini-nano-banana-3-edit",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "resolution": {
+          "default": "1k",
+          "enum": [
+            "1k",
+            "2k"
+          ]
+        },
+        "thinking": {
+          "default": "medium",
+          "description": "More thinking plans harder changes, for more credits.",
+          "enum": [
+            "minimal",
+            "medium",
+            "high"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "id": "image/gemini-nano-banana-3-maps",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "map": {
+          "default": "depth",
+          "description": "Depth and normals take no prompt; segments may name classes; a mask says what is white.",
+          "enum": [
+            "depth",
+            "normals",
+            "segments",
+            "mask"
+          ]
+        },
+        "resolution": {
+          "default": "2k",
+          "enum": [
+            "1k",
+            "2k"
+          ]
+        }
+      },
+      "type": "object"
     }
   },
   {
     "id": "image/frame",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "t": {
           "default": "last",
           "oneOf": [
             {
-              "type": "number",
-              "minimum": 0
+              "minimum": 0,
+              "type": "number"
             },
             {
               "const": "last"
@@ -156,28 +310,14 @@
           ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "video/h3-max",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "duration_seconds": {
-          "default": 5,
-          "type": "integer",
-          "minimum": 5,
-          "maximum": 15
-        },
-        "resolution": {
-          "default": "768p",
-          "enum": [
-            "480p",
-            "768p",
-            "1080p"
-          ]
-        },
         "aspect_ratio": {
           "default": "16:9",
           "enum": [
@@ -189,6 +329,12 @@
             "9:16"
           ]
         },
+        "duration_seconds": {
+          "default": 5,
+          "maximum": 15,
+          "minimum": 5,
+          "type": "integer"
+        },
         "prompt_expansion": {
           "default": "fast",
           "description": "Off sends your prompt as written; full takes up to 30 s longer.",
@@ -197,24 +343,36 @@
             "fast",
             "full"
           ]
+        },
+        "resolution": {
+          "default": "768p",
+          "enum": [
+            "480p",
+            "768p",
+            "1080p"
+          ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
-    "id": "video/gemini-omni-1.1-flash",
+    "id": "video/gemini-omni-1.2-flash",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "duration_seconds": {
-          "default": 8,
+        "aspect_ratio": {
+          "default": "16:9",
           "enum": [
-            4,
-            6,
-            8,
-            10
+            "16:9",
+            "9:16"
           ]
+        },
+        "duration_seconds": {
+          "default": 10,
+          "maximum": 15,
+          "minimum": 3,
+          "type": "integer"
         },
         "resolution": {
           "default": "720p",
@@ -222,36 +380,16 @@
             "720p",
             "1080p"
           ]
-        },
-        "aspect_ratio": {
-          "default": "16:9",
-          "enum": [
-            "16:9",
-            "9:16"
-          ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "video/seedance-2.5",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "duration_seconds": {
-          "default": 5,
-          "type": "integer",
-          "minimum": 4,
-          "maximum": 30
-        },
-        "resolution": {
-          "default": "720p",
-          "enum": [
-            "480p",
-            "720p"
-          ]
-        },
         "aspect_ratio": {
           "default": "16:9",
           "enum": [
@@ -266,30 +404,29 @@
         "audio": {
           "default": true,
           "type": "boolean"
-        }
-      },
-      "additionalProperties": false
-    },
-    "prompt_max_chars": 2000
-  },
-  {
-    "id": "video/kling-4",
-    "schema": {
-      "type": "object",
-      "properties": {
+        },
         "duration_seconds": {
           "default": 5,
-          "type": "integer",
-          "minimum": 3,
-          "maximum": 30
+          "maximum": 30,
+          "minimum": 4,
+          "type": "integer"
         },
         "resolution": {
           "default": "720p",
           "enum": [
-            "720p",
-            "1080p"
+            "480p",
+            "720p"
           ]
-        },
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "id": "video/kling-4",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
         "aspect_ratio": {
           "default": "16:9",
           "enum": [
@@ -298,15 +435,57 @@
             "1:1",
             "21:9"
           ]
+        },
+        "duration_seconds": {
+          "default": 5,
+          "maximum": 30,
+          "minimum": 3,
+          "type": "integer"
+        },
+        "resolution": {
+          "default": "720p",
+          "enum": [
+            "720p",
+            "1080p"
+          ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
+    }
+  },
+  {
+    "id": "video/kling-video-v3-motion-control",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "character_orientation": {
+          "default": "video",
+          "description": "Follow the clip's framing (clips up to 30 s, best for complex moves) or keep the image's and follow the camera (up to 10 s).",
+          "enum": [
+            "video",
+            "image"
+          ]
+        },
+        "keep_original_sound": {
+          "default": true,
+          "description": "Keep the sound of the motion clip.",
+          "type": "boolean"
+        },
+        "tier": {
+          "default": "standard",
+          "enum": [
+            "standard",
+            "pro"
+          ]
+        }
+      },
+      "type": "object"
     }
   },
   {
     "id": "video/kling-video-ai-avatar-v2",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "tier": {
           "default": "standard",
@@ -316,13 +495,53 @@
           ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
+    }
+  },
+  {
+    "id": "video/h3-max-lip-sync",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "enable_transcription": {
+          "default": true,
+          "description": "Guide mouth movements with a transcript. Turn off for singing or nonverbal audio.",
+          "type": "boolean"
+        },
+        "resolution": {
+          "default": "768p",
+          "enum": [
+            "480p",
+            "768p",
+            "1080p",
+            "2k"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "id": "video/omnihuman-1.5",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "resolution": {
+          "default": "1080p",
+          "description": "1080p takes speech up to 30 s; 720p up to 60 s.",
+          "enum": [
+            "720p",
+            "1080p"
+          ]
+        }
+      },
+      "type": "object"
     }
   },
   {
     "id": "video/sync-3",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "sync_mode": {
           "default": "cut_off",
@@ -336,182 +555,27 @@
           ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "video/timeline",
     "schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "fps": {
-          "default": 30,
-          "type": "number",
-          "enum": [
-            24,
-            30
-          ]
-        },
-        "size": {
-          "default": [
-            1920,
-            1080
-          ],
-          "anyOf": [
-            {
-              "type": "array",
-              "prefixItems": [
-                {
-                  "type": "number",
-                  "const": 1080
-                },
-                {
-                  "type": "number",
-                  "const": 1920
-                }
-              ],
-              "items": false,
-              "minItems": 2,
-              "maxItems": 2
-            },
-            {
-              "type": "array",
-              "prefixItems": [
-                {
-                  "type": "number",
-                  "const": 1920
-                },
-                {
-                  "type": "number",
-                  "const": 1080
-                }
-              ],
-              "items": false,
-              "minItems": 2,
-              "maxItems": 2
-            },
-            {
-              "type": "array",
-              "prefixItems": [
-                {
-                  "type": "number",
-                  "const": 1080
-                },
-                {
-                  "type": "number",
-                  "const": 1080
-                }
-              ],
-              "items": false,
-              "minItems": 2,
-              "maxItems": 2
-            },
-            {
-              "type": "string",
-              "const": "match"
-            }
-          ]
-        },
-        "transition": {
-          "default": "cut",
-          "type": "string",
-          "enum": [
-            "cut",
-            "crossfade"
-          ]
-        },
-        "video": {
-          "minItems": 1,
-          "maxItems": 24,
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "asset": {
-                "type": "string"
-              },
-              "in": {
-                "type": "number",
-                "minimum": 0
-              },
-              "out": {
-                "type": "number",
-                "minimum": 0
-              }
-            },
-            "required": [
-              "asset",
-              "in",
-              "out"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "voice": {
-          "default": [],
-          "maxItems": 8,
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "asset": {
-                "type": "string"
-              },
-              "at": {
-                "type": "number",
-                "minimum": 0
-              }
-            },
-            "required": [
-              "asset",
-              "at"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "music": {
-          "default": null,
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {
-                "asset": {
-                  "type": "string"
-                },
-                "at": {
-                  "type": "number",
-                  "minimum": 0
-                },
-                "gainDb": {
-                  "type": "number"
-                }
-              },
-              "required": [
-                "asset",
-                "at",
-                "gainDb"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
         "captions": {
           "default": [],
-          "type": "array",
           "items": {
-            "type": "object",
+            "additionalProperties": false,
             "properties": {
               "at": {
-                "type": "number",
-                "minimum": 0
+                "minimum": 0,
+                "type": "number"
               },
               "dur": {
-                "type": "number",
-                "minimum": 0
+                "minimum": 0,
+                "type": "number"
               },
               "text": {
                 "type": "string"
@@ -522,161 +586,485 @@
               "dur",
               "text"
             ],
-            "additionalProperties": false
-          }
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "fps": {
+          "default": 30,
+          "enum": [
+            24,
+            30
+          ],
+          "type": "number"
+        },
+        "music": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "asset": {
+                  "type": "string"
+                },
+                "at": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "gainDb": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "asset",
+                "at",
+                "gainDb"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "size": {
+          "anyOf": [
+            {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1080,
+                  "type": "number"
+                },
+                {
+                  "const": 1920,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1920,
+                  "type": "number"
+                },
+                {
+                  "const": 1080,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1080,
+                  "type": "number"
+                },
+                {
+                  "const": 1080,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "const": "match",
+              "type": "string"
+            }
+          ],
+          "default": [
+            1920,
+            1080
+          ]
+        },
+        "transition": {
+          "default": "cut",
+          "enum": [
+            "cut",
+            "crossfade"
+          ],
+          "type": "string"
+        },
+        "video": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "type": "string"
+              },
+              "in": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "out": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "asset",
+              "in",
+              "out"
+            ],
+            "type": "object"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "type": "array"
+        },
+        "voice": {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "type": "string"
+              },
+              "at": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "asset",
+              "at"
+            ],
+            "type": "object"
+          },
+          "maxItems": 8,
+          "type": "array"
         }
       },
       "required": [
         "video"
       ],
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "audio/eleven-v3",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "voice_id": {
-          "title": "Voice",
-          "type": "string",
-          "description": "A voice_id from list_voices for the same space.",
-          "default": "voice-1"
+        "speed": {
+          "default": 1,
+          "maximum": 1.2,
+          "minimum": 0.7,
+          "type": "number"
         },
         "stability": {
           "default": 0.5,
-          "type": "number",
+          "maximum": 1,
           "minimum": 0,
-          "maximum": 1
+          "type": "number"
         },
-        "speed": {
-          "default": 1,
-          "type": "number",
-          "minimum": 0.7,
-          "maximum": 1.2
-        }
-      },
-      "additionalProperties": false
-    },
-    "prompt_max_chars": 5000
-  },
-  {
-    "id": "audio/eleven-v4",
-    "schema": {
-      "type": "object",
-      "properties": {
         "voice_id": {
           "title": "Voice",
           "type": "string",
           "description": "A voice_id from list_voices for the same space.",
           "default": "EXAVITQu4vr4xnSDxMaL"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "id": "audio/eleven-v4",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "similarity_boost": {
+          "default": 0.75,
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
         },
         "stability": {
           "default": 0.5,
-          "type": "number",
+          "maximum": 1,
           "minimum": 0,
-          "maximum": 1
+          "type": "number"
         },
-        "similarity_boost": {
-          "default": 0.75,
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
+        "voice_id": {
+          "title": "Voice",
+          "type": "string",
+          "description": "A voice_id from list_voices for the same space.",
+          "default": "EXAVITQu4vr4xnSDxMaL"
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "audio/eleven-v4-turbo",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
+        "similarity_boost": {
+          "default": 0.75,
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
+        "stability": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
         "voice_id": {
           "title": "Voice",
           "type": "string",
           "description": "A voice_id from list_voices for the same space.",
           "default": "EXAVITQu4vr4xnSDxMaL"
-        },
-        "stability": {
-          "default": 0.5,
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "similarity_boost": {
-          "default": 0.75,
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
         }
       },
-      "additionalProperties": false
+      "type": "object"
+    }
+  },
+  {
+    "id": "audio/drama-3",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "voice_id": {
+          "default": "933563129e564b19a115bedd57b7406a",
+          "oneOf": [
+            {
+              "const": "933563129e564b19a115bedd57b7406a",
+              "description": "Young female, soft and conversational.",
+              "title": "Sarah"
+            },
+            {
+              "const": "bf322df2096a46f18c579d0baa36f41d",
+              "description": "Middle-aged male, deep and measured narrator.",
+              "title": "Adrian"
+            },
+            {
+              "const": "c70cfb98867a4bfb9ae20d2401257b92",
+              "description": "Confident US female.",
+              "title": "Delia"
+            },
+            {
+              "const": "f3a2b90078d54a65af4b95f63bc7798e",
+              "description": "Young US female.",
+              "title": "Sheila"
+            },
+            {
+              "const": "b347db033a6549378b48d00acb0d06cd",
+              "description": "Middle-aged female, calm and gentle narrator.",
+              "title": "Selene"
+            },
+            {
+              "const": "536d3a5e000945adb7038665781a4aca",
+              "description": "Middle-aged male, clear and professional.",
+              "title": "Ethan"
+            },
+            {
+              "const": "e3cd384158934cc9a01029cd7d278634",
+              "description": "Middle-aged female, warm and conversational.",
+              "title": "Laura"
+            },
+            {
+              "const": "79d0bd3e4e5444b18f7b6d89b5927bf1",
+              "description": "Older male, confident and measured.",
+              "title": "Jordan"
+            },
+            {
+              "const": "9a9cf47702da476aa4629e2506d4a857",
+              "description": "Middle-aged female, confident presenter.",
+              "title": "Hannah"
+            }
+          ],
+          "title": "Voice"
+        }
+      },
+      "type": "object"
     }
   },
   {
     "id": "audio/eleven-text-to-sound-v2",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "duration_seconds": {
           "default": 4,
-          "type": "number",
+          "maximum": 22,
           "minimum": 0.5,
-          "maximum": 22
-        },
-        "prompt_influence": {
-          "default": 0.3,
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
+          "type": "number"
         },
         "loop": {
           "default": false,
           "description": "Ends where it starts, so it repeats seamlessly.",
           "type": "boolean"
+        },
+        "prompt_influence": {
+          "default": 0.3,
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "audio/music-v2",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "duration_seconds": {
           "default": 45,
-          "type": "number",
+          "maximum": 300,
           "minimum": 10,
-          "maximum": 300
+          "type": "number"
         },
         "instrumental": {
           "default": true,
           "type": "boolean"
         }
       },
-      "additionalProperties": false
-    },
-    "prompt_max_chars": 4100
+      "type": "object"
+    }
   },
   {
     "id": "audio/lyria-3.5",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "negative_prompt": {
           "default": "",
           "type": "string"
         }
       },
-      "additionalProperties": false
+      "type": "object"
+    }
+  },
+  {
+    "id": "3d/tripo-segment",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "segmentation_granularity": {
+          "default": "balanced",
+          "enum": [
+            "simple",
+            "balanced",
+            "detailed"
+          ]
+        },
+        "split_by_connectivity": {
+          "default": true,
+          "type": "boolean"
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "id": "3d/tripo-rig",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "animation": {
+          "default": "none",
+          "description": "Optional humanoid animation. Adds 11 credits; requires a biped model.",
+          "enum": [
+            "none",
+            "idle",
+            "walk",
+            "run"
+          ]
+        },
+        "spec": {
+          "default": "mixamo",
+          "enum": [
+            "tripo",
+            "mixamo",
+            "actorcore",
+            "unity",
+            "unreal",
+            "vrm"
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "id": "3d/hi3d-3",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "output_mode": {
+          "default": "textured",
+          "description": "Textured includes PBR materials. Geometry creates an untextured model you can texture later.",
+          "oneOf": [
+            {
+              "const": "textured",
+              "description": "Generate geometry and PBR textures together.",
+              "title": "Textured model"
+            },
+            {
+              "const": "geometry",
+              "description": "Generate an untextured shape. Add textures later.",
+              "title": "Geometry only"
+            }
+          ]
+        },
+        "resolution": {
+          "default": "2048quality",
+          "oneOf": [
+            {
+              "const": "2048quality",
+              "title": "Quality"
+            },
+            {
+              "const": "2048master",
+              "title": "Master"
+            }
+          ]
+        }
+      },
+      "type": "object"
+    }
+  },
+  {
+    "id": "3d/hi3d-3-texture",
+    "schema": {
+      "additionalProperties": false,
+      "properties": {
+        "resolution": {
+          "default": "2048quality",
+          "oneOf": [
+            {
+              "const": "2048quality",
+              "title": "Quality"
+            },
+            {
+              "const": "2048master",
+              "title": "Master"
+            }
+          ]
+        }
+      },
+      "type": "object"
     }
   },
   {
     "id": "image/pro",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "aspect_ratio": {
           "default": "1:1",
@@ -697,13 +1085,13 @@
           ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "image/flash",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "aspect_ratio": {
           "default": "1:1",
@@ -723,13 +1111,13 @@
           ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "image/flux",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "aspect_ratio": {
           "default": "1:1",
@@ -741,34 +1129,34 @@
             "9:16"
           ]
         },
-        "steps": {
-          "default": 28,
-          "type": "integer",
-          "minimum": 4,
-          "maximum": 50
-        },
         "guidance": {
           "default": 2.5,
           "description": "Higher keeps closer to the prompt.",
-          "type": "number",
+          "maximum": 10,
           "minimum": 0,
-          "maximum": 10
+          "type": "number"
+        },
+        "steps": {
+          "default": 28,
+          "maximum": 50,
+          "minimum": 4,
+          "type": "integer"
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "frame",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "t": {
           "default": "last",
           "oneOf": [
             {
-              "type": "number",
-              "minimum": 0
+              "minimum": 0,
+              "type": "number"
             },
             {
               "const": "last"
@@ -776,45 +1164,13 @@
           ]
         }
       },
-      "additionalProperties": false
-    }
-  },
-  {
-    "id": "video/omni-1.1",
-    "schema": {
-      "type": "object",
-      "properties": {
-        "duration_seconds": {
-          "default": 8,
-          "enum": [
-            4,
-            6,
-            8,
-            10
-          ]
-        },
-        "resolution": {
-          "default": "720p",
-          "enum": [
-            "720p",
-            "1080p"
-          ]
-        },
-        "aspect_ratio": {
-          "default": "16:9",
-          "enum": [
-            "16:9",
-            "9:16"
-          ]
-        }
-      },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "video/lipsync",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "tier": {
           "default": "standard",
@@ -824,182 +1180,27 @@
           ]
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "timeline",
     "schema": {
       "$schema": "https://json-schema.org/draft/2020-12/schema",
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
-        "fps": {
-          "default": 30,
-          "type": "number",
-          "enum": [
-            24,
-            30
-          ]
-        },
-        "size": {
-          "default": [
-            1920,
-            1080
-          ],
-          "anyOf": [
-            {
-              "type": "array",
-              "prefixItems": [
-                {
-                  "type": "number",
-                  "const": 1080
-                },
-                {
-                  "type": "number",
-                  "const": 1920
-                }
-              ],
-              "items": false,
-              "minItems": 2,
-              "maxItems": 2
-            },
-            {
-              "type": "array",
-              "prefixItems": [
-                {
-                  "type": "number",
-                  "const": 1920
-                },
-                {
-                  "type": "number",
-                  "const": 1080
-                }
-              ],
-              "items": false,
-              "minItems": 2,
-              "maxItems": 2
-            },
-            {
-              "type": "array",
-              "prefixItems": [
-                {
-                  "type": "number",
-                  "const": 1080
-                },
-                {
-                  "type": "number",
-                  "const": 1080
-                }
-              ],
-              "items": false,
-              "minItems": 2,
-              "maxItems": 2
-            },
-            {
-              "type": "string",
-              "const": "match"
-            }
-          ]
-        },
-        "transition": {
-          "default": "cut",
-          "type": "string",
-          "enum": [
-            "cut",
-            "crossfade"
-          ]
-        },
-        "video": {
-          "minItems": 1,
-          "maxItems": 24,
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "asset": {
-                "type": "string"
-              },
-              "in": {
-                "type": "number",
-                "minimum": 0
-              },
-              "out": {
-                "type": "number",
-                "minimum": 0
-              }
-            },
-            "required": [
-              "asset",
-              "in",
-              "out"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "voice": {
-          "default": [],
-          "maxItems": 8,
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "asset": {
-                "type": "string"
-              },
-              "at": {
-                "type": "number",
-                "minimum": 0
-              }
-            },
-            "required": [
-              "asset",
-              "at"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "music": {
-          "default": null,
-          "anyOf": [
-            {
-              "type": "object",
-              "properties": {
-                "asset": {
-                  "type": "string"
-                },
-                "at": {
-                  "type": "number",
-                  "minimum": 0
-                },
-                "gainDb": {
-                  "type": "number"
-                }
-              },
-              "required": [
-                "asset",
-                "at",
-                "gainDb"
-              ],
-              "additionalProperties": false
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
         "captions": {
           "default": [],
-          "type": "array",
           "items": {
-            "type": "object",
+            "additionalProperties": false,
             "properties": {
               "at": {
-                "type": "number",
-                "minimum": 0
+                "minimum": 0,
+                "type": "number"
               },
               "dur": {
-                "type": "number",
-                "minimum": 0
+                "minimum": 0,
+                "type": "number"
               },
               "text": {
                 "type": "string"
@@ -1010,235 +1211,254 @@
               "dur",
               "text"
             ],
-            "additionalProperties": false
-          }
+            "type": "object"
+          },
+          "type": "array"
+        },
+        "fps": {
+          "default": 30,
+          "enum": [
+            24,
+            30
+          ],
+          "type": "number"
+        },
+        "music": {
+          "anyOf": [
+            {
+              "additionalProperties": false,
+              "properties": {
+                "asset": {
+                  "type": "string"
+                },
+                "at": {
+                  "minimum": 0,
+                  "type": "number"
+                },
+                "gainDb": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "asset",
+                "at",
+                "gainDb"
+              ],
+              "type": "object"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null
+        },
+        "size": {
+          "anyOf": [
+            {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1080,
+                  "type": "number"
+                },
+                {
+                  "const": 1920,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1920,
+                  "type": "number"
+                },
+                {
+                  "const": 1080,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "items": false,
+              "maxItems": 2,
+              "minItems": 2,
+              "prefixItems": [
+                {
+                  "const": 1080,
+                  "type": "number"
+                },
+                {
+                  "const": 1080,
+                  "type": "number"
+                }
+              ],
+              "type": "array"
+            },
+            {
+              "const": "match",
+              "type": "string"
+            }
+          ],
+          "default": [
+            1920,
+            1080
+          ]
+        },
+        "transition": {
+          "default": "cut",
+          "enum": [
+            "cut",
+            "crossfade"
+          ],
+          "type": "string"
+        },
+        "video": {
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "type": "string"
+              },
+              "in": {
+                "minimum": 0,
+                "type": "number"
+              },
+              "out": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "asset",
+              "in",
+              "out"
+            ],
+            "type": "object"
+          },
+          "maxItems": 24,
+          "minItems": 1,
+          "type": "array"
+        },
+        "voice": {
+          "default": [],
+          "items": {
+            "additionalProperties": false,
+            "properties": {
+              "asset": {
+                "type": "string"
+              },
+              "at": {
+                "minimum": 0,
+                "type": "number"
+              }
+            },
+            "required": [
+              "asset",
+              "at"
+            ],
+            "type": "object"
+          },
+          "maxItems": 8,
+          "type": "array"
         }
       },
       "required": [
         "video"
       ],
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "audio/speech",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
+        "speed": {
+          "default": 1,
+          "maximum": 1.2,
+          "minimum": 0.7,
+          "type": "number"
+        },
+        "stability": {
+          "default": 0.5,
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+        },
         "voice_id": {
           "title": "Voice",
           "type": "string",
           "description": "A voice_id from list_voices for the same space.",
-          "default": "voice-1"
-        },
-        "stability": {
-          "default": 0.5,
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        },
-        "speed": {
-          "default": 1,
-          "type": "number",
-          "minimum": 0.7,
-          "maximum": 1.2
+          "default": "EXAVITQu4vr4xnSDxMaL"
         }
       },
-      "additionalProperties": false
-    },
-    "prompt_max_chars": 5000
+      "type": "object"
+    }
   },
   {
     "id": "audio/sfx",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "duration_seconds": {
           "default": 4,
-          "type": "number",
+          "maximum": 22,
           "minimum": 0.5,
-          "maximum": 22
-        },
-        "prompt_influence": {
-          "default": 0.3,
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
+          "type": "number"
         },
         "loop": {
           "default": false,
           "description": "Ends where it starts, so it repeats seamlessly.",
           "type": "boolean"
+        },
+        "prompt_influence": {
+          "default": 0.3,
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
         }
       },
-      "additionalProperties": false
+      "type": "object"
     }
   },
   {
     "id": "audio/music",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "duration_seconds": {
           "default": 45,
-          "type": "number",
+          "maximum": 300,
           "minimum": 10,
-          "maximum": 300
+          "type": "number"
         },
         "instrumental": {
           "default": true,
           "type": "boolean"
         }
       },
-      "additionalProperties": false
-    },
-    "prompt_max_chars": 4100
+      "type": "object"
+    }
   },
   {
     "id": "audio/lyria-music",
     "schema": {
-      "type": "object",
+      "additionalProperties": false,
       "properties": {
         "negative_prompt": {
           "default": "",
           "type": "string"
         }
       },
-      "additionalProperties": false
-    }
-  },
-  {
-    "id": "3d/hi3d-3",
-    "schema": {
-      "type": "object",
-      "properties": {
-        "resolution": {
-          "default": "2048quality",
-          "oneOf": [
-            {
-              "const": "2048quality",
-              "title": "Quality"
-            },
-            {
-              "const": "2048master",
-              "title": "Master"
-            }
-          ]
-        },
-        "output_mode": {
-          "default": "textured",
-          "description": "Textured includes PBR materials. Geometry creates an untextured model you can texture later.",
-          "oneOf": [
-            {
-              "const": "textured",
-              "title": "Textured model",
-              "description": "Generate geometry and PBR textures together."
-            },
-            {
-              "const": "geometry",
-              "title": "Geometry only",
-              "description": "Generate an untextured shape. Add textures later."
-            }
-          ]
-        }
-      },
-      "additionalProperties": false
-    }
-  },
-  {
-    "id": "3d/hi3d-3-texture",
-    "schema": {
-      "type": "object",
-      "properties": {
-        "resolution": {
-          "default": "2048quality",
-          "oneOf": [
-            {
-              "const": "2048quality",
-              "title": "Quality"
-            },
-            {
-              "const": "2048master",
-              "title": "Master"
-            }
-          ]
-        }
-      },
-      "additionalProperties": false
-    }
-  },
-  {
-    "id": "3d/tripo-segment",
-    "schema": {
-      "type": "object",
-      "properties": {
-        "segmentation_granularity": {
-          "default": "balanced",
-          "enum": [
-            "simple",
-            "balanced",
-            "detailed"
-          ]
-        },
-        "split_by_connectivity": {
-          "default": true,
-          "type": "boolean"
-        }
-      },
-      "additionalProperties": false
-    }
-  },
-  {
-    "id": "video/h3-max-lip-sync",
-    "schema": {
-      "type": "object",
-      "properties": {
-        "resolution": {
-          "default": "768p",
-          "enum": [
-            "480p",
-            "768p",
-            "1080p",
-            "2k"
-          ]
-        },
-        "enable_transcription": {
-          "default": true,
-          "description": "Guide mouth movements with a transcript. Turn off for singing or nonverbal audio.",
-          "type": "boolean"
-        }
-      },
-      "additionalProperties": false
-    }
-  },
-  {
-    "id": "3d/tripo-rig",
-    "schema": {
-      "type": "object",
-      "properties": {
-        "spec": {
-          "default": "mixamo",
-          "enum": [
-            "tripo",
-            "mixamo",
-            "actorcore",
-            "unity",
-            "unreal",
-            "vrm"
-          ]
-        },
-        "animation": {
-          "default": "none",
-          "description": "Optional humanoid animation. Adds 11 credits; requires a biped model.",
-          "enum": [
-            "none",
-            "idle",
-            "walk",
-            "run"
-          ]
-        }
-      },
-      "additionalProperties": false
+      "type": "object"
     }
   }
 ]

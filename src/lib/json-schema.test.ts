@@ -41,6 +41,48 @@ test('accepts Kling 4.0 length, resolution, and frame settings from the service 
   assert.equal(validateJsonSchema(entry.schema, { resolution: '4k' }).ok, false);
 });
 
+test('accepts Nano Banana 3 aspect ratios and fills its thinking and background defaults', () => {
+  const entry = catalog.find((model) => model.id === 'image/gemini-nano-banana-3');
+  assert.ok(entry);
+  assertJsonSchema(entry.schema);
+  assert.deepEqual(validateJsonSchema(entry.schema, { aspect_ratio: '1:8' }), {
+    ok: true,
+    value: { aspect_ratio: '1:8', background: 'opaque', resolution: '1k', thinking: 'minimal' },
+  });
+  assert.equal(validateJsonSchema(entry.schema, { aspect_ratio: '1:16' }).ok, false);
+  assert.equal(validateJsonSchema(entry.schema, { thinking: 'extreme' }).ok, false);
+});
+
+test('accepts the Nano Banana 3 operation settings from the service catalog', () => {
+  const schema = (id: string) => {
+    const entry = catalog.find((model) => model.id === id);
+    assert.ok(entry, id);
+    assertJsonSchema(entry.schema, id);
+    return entry.schema;
+  };
+  const upscale = schema('image/gemini-nano-banana-3-upscale');
+  assert.deepEqual(validateJsonSchema(upscale, { resolution: '8k' }), { ok: true, value: { resolution: '8k' } });
+  assert.equal(validateJsonSchema(upscale, { resolution: '16k' }).ok, false);
+
+  const maps = schema('image/gemini-nano-banana-3-maps');
+  assert.deepEqual(validateJsonSchema(maps, { map: 'mask' }), {
+    ok: true,
+    value: { map: 'mask', resolution: '2k' },
+  });
+  assert.equal(validateJsonSchema(maps, { map: 'albedo' }).ok, false);
+
+  const cutout = schema('image/gemini-nano-banana-3-cutout');
+  assert.deepEqual(validateJsonSchema(cutout, { placement: 'centred' }), {
+    ok: true,
+    value: { placement: 'centred', resolution: '2k' },
+  });
+  assert.equal(validateJsonSchema(cutout, { placement: 'centered' }).ok, false);
+
+  const edit = schema('image/gemini-nano-banana-3-edit');
+  assert.deepEqual(validateJsonSchema(edit, {}), { ok: true, value: { resolution: '1k', thinking: 'medium' } });
+  assert.equal(validateJsonSchema(edit, { resolution: '4k' }).ok, false);
+});
+
 test('validates the arrays, objects, bounds, required fields, and defaults emitted by the catalog', () => {
   const schema = {
     type: 'object',

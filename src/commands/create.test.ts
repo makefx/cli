@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import process from 'node:process';
 import test from 'node:test';
 import { parseArgs } from '../lib/utils.ts';
@@ -372,6 +373,37 @@ test("refuses a prompt longer than the model's prompt_max_chars before creating"
     (await run(withPrompt('😀😀😀'), [seedance])).map(({ name }) => name),
     ['list_models', 'create_asset'],
   );
+});
+
+test('refuses a prompt for Nano Banana 3 Upscale, which takes none, before creating', async () => {
+  // The schema is the service snapshot; prompt_max_chars 0 is the live entry's value.
+  const catalog = JSON.parse(
+    readFileSync(new URL('../../test/fixtures/catalog-params.json', import.meta.url), 'utf8'),
+  ) as { id: string; schema: unknown }[];
+  const id = 'image/gemini-nano-banana-3-upscale';
+  const upscale = model({ id, prompt_max_chars: 0, params_schema: catalog.find((entry) => entry.id === id)?.schema });
+  const upscaleArgs = (extra: string[]) =>
+    parseArgs(['--space', 'acme/isles', '--kind', 'image', '--model', id, '--ref', 'as_island:source', ...extra]);
+  const calls: Call[] = [];
+  const client = createClient([upscale], calls);
+  await assert.rejects(
+    handleCreate(upscaleArgs(['--prompt', 'sharper']), {
+      client: async () => client,
+      write: () => undefined,
+      id: () => 'request-id',
+    }),
+    /--prompt must be at most 0 characters for model "image\/gemini-nano-banana-3-upscale"/,
+  );
+  assert.deepEqual(
+    calls.map(({ name }) => name),
+    ['list_models'],
+  );
+  const created = (await run(upscaleArgs(['--param', 'resolution=8k']), [upscale])).find(
+    ({ name }) => name === 'create_asset',
+  );
+  assert.ok(created);
+  assert.equal(created.args.prompt, '');
+  assert.deepEqual(created.args.params, { resolution: '8k' });
 });
 
 test('validates speech voices from the paying Space catalog', async () => {
